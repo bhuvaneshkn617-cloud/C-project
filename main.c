@@ -5,19 +5,13 @@
 #include <conio.h>
 #include <stdlib.h>
 int sno=1;
-void readPreviousData()
-{
-    FILE *file=fopen("VehicleData.txt","r");
-    while(fscanf(file,"(%d) %d %s %d\n",&sno,&VehicleData[sno].VehicleID,VehicleData[sno].VehicleName,&VehicleData[sno].VehicleType)!=EOF)
-    {
-        sno++;
-    }
-    fclose(file);
-}
+int totalFees=0;
+int noOf_0=0;
+int noOf_1=0;
   
 extern int rate[];
 int main()
-{   sno = readPreviousData(sno);
+{   sno =  readPreviousData(sno);
     while(1)
     {         
         printf("1. In Bill\n");
@@ -67,7 +61,7 @@ int main()
                     system("cls");
                     if(VehicleData[dum].VehicleType == 0) noOf_0++;
                     else noOf_1++;
-                    totalFees += ratecalaculate(dum,VehicleData[dum].VehicleType);
+                    totalFees += ratecalaculate(TotalMinutes(dum),VehicleData[dum].VehicleType);
                     VehicleData[sno].VechileNow='O';
                 }
                 break;
@@ -84,6 +78,8 @@ int main()
             case '4':
                 {
                     displayRate();
+                    getch();
+                    system("cls");
                     break;
                 }
             case '5':
@@ -94,6 +90,7 @@ int main()
             case '6':
                 {
                     report(totalFees, noOf_0, noOf_1);
+                    system("cls");
                     break;
                 }
                 case '7':

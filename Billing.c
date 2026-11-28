@@ -10,6 +10,7 @@ void report(int total,int o0,int o1)
     printf("Total revenue:%d\n",total);
     printf("Total number of 2wheelers:%d \n",o0);
     printf("Total number of 4wheelers:%d \n",o1);
+    getch();
 }
 
 void displayRate()
@@ -28,8 +29,12 @@ void displayVechile(int sno)
 
 int TotalMinutes(int sno)
 {
-   return ((TimeData[sno].Hr[1]- TimeData[sno].Hr[0])*60 +  (TimeData[sno].min[1]+ TimeData[sno].min[0]));
+    int in  = TimeData[sno].Hr[0]*60 + TimeData[sno].min[0];
+    int out = TimeData[sno].Hr[1]*60 + TimeData[sno].min[1];
+    if (out < in) out += 24*60;        
+    return out - in;
 }
+
 int ratecalaculate(int TotalMinutes,int type)
 {   
    if(TotalMinutes<=120) return 0;

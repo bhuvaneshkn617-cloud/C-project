@@ -27,11 +27,10 @@ int  readPreviousData(int sno)
         i++;
     }
     FILE *file=fopen("VehicleData.txt","r");
-    do
+     while(fscanf(file,"(%d) %d %s %d\n",&sno,&VehicleData[sno].VehicleID,VehicleData[sno].VehicleName,&VehicleData[sno].VehicleType)==4)
     {
         sno++;
     }
-     while(fscanf(file,"(%d) %d %s %d\n",&sno,&VehicleData[sno].VehicleID,VehicleData[sno].VehicleName,&VehicleData[sno].VehicleType)==4);
      FILE *file2=fopen("VehicleIn.txt","r");
      while(fscanf(file,"(%d) %d %d \n",&j,&TimeData[j].Hr[0],&TimeData[j].min[0])==3)
      {
