@@ -15,9 +15,14 @@ void report(int total,int o0,int o1)
 
 void displayRate()
 {
-    printf("vechile type 1 rate:%d\n",rate[0]);
-    printf("vechile type 2 rate:%d\n",rate[1]);
+    printf("For first 2 hours");
+    printf("vechile type 1 rate:%d\n",rate2hours.rate[0]);
+    printf("vechile type 2 rate:%d\n",rate2hours.rate[1]);
+    printf("For first Extrahours");
+    printf("vechile type 1 rate:%d\n",rateExtraHours.rate[0]);
+    printf("vechile type 2 rate:%d\n",rateExtraHours.rate[1]);
 }
+
 
 void displayVechile(int sno)
 {
@@ -37,17 +42,18 @@ int TotalMinutes(int sno)
 
 int ratecalaculate(int TotalMinutes,int type)
 {   
-   if(TotalMinutes<=120) return 0;
-   else if(TotalMinutes>=720) return 150;
-   int extraBillTime =  TotalMinutes-120;
-   return extraBillTime*(rate[type]/60);
+   if(TotalMinutes>=720) return 150;
+    else if(TotalMinutes<=120) return TotalMinutes*(rate2hours.rate[type]/60);
+    int extraBillTime =  TotalMinutes-120;
+    return 120*(rate2hours.rate[type]/60)+extraBillTime*(rateExtraHours.rate[type]/60);
+
 
 }
   
 
 void display(int sno,char InOut)
 {
-     printf("(%d) %d %s %d\n",sno,VehicleData[sno].VehicleID,VehicleData[sno].VehicleName,VehicleData[sno].VehicleType);
+    printf("SNO : %d \n ID : %d \n NAME : %s \n TYPE: %d\n\n",VehicleData[sno].VehicleID,VehicleData[sno].VehicleName,VehicleData[sno].VehicleType);
      printf("In Time: %d:%d\n",TimeData[sno].Hr[0],TimeData[sno].min[0]);
      if(InOut == 'I') goto END;
      printf("Out Time: %d:%d\n",TimeData[sno].Hr[1],TimeData[sno].min[1]);
@@ -68,8 +74,11 @@ void InBill(int sno)
 
 void OutBill(int sno)
 {
+   
     FILE *file=fopen("customerBill.txt","w");
     FILE *file1=fopen("BillHistory.txt","a");
+    fprintf(file1," SNO:%d \n ID:%d \n Name:%s \n Type:%d\n",sno,VehicleData[sno].VehicleID,VehicleData[sno].VehicleName,VehicleData[sno].VehicleType);
+    fprintf(file," SNO:%d \n ID:%d \n Name:%s \n Type:%d\n",sno,VehicleData[sno].VehicleID,VehicleData[sno].VehicleName,VehicleData[sno].VehicleType);
     fprintf(file,"SNO:%d \nIn Time: %d:%d\n",sno,TimeData[sno].Hr[0],TimeData[sno].min[0]);
     fprintf(file1,"SNO:%d \nIn Time: %d:%d\n",sno,TimeData[sno].Hr[0],TimeData[sno].min[0]);
     fprintf(file,"Out Time: %d:%d\nTotal Minutes: %d\n",TimeData[sno].Hr[1],TimeData[sno].min[1],TotalMinutes(sno));
@@ -80,3 +89,4 @@ void OutBill(int sno)
     fclose(file);
     fclose(file1);
 }
+

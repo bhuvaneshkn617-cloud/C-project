@@ -2,27 +2,43 @@
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
 struct TimeData    TimeData[101];
 struct VehicleData VehicleData[101];
- 
-  int rate[2];
+struct rate rate2hours;
+struct rate rateExtraHours;
+
   void getRateData()
   { 
     FILE *file1=fopen("rate.txt","w");
+    printf("For first 2 hours");
      for(int i=0;i<2;i++)
         {   
             printf("Rate of Vehicle Type %d: \n", i);
-            scanf("%d",&rate[i]);
-            fprintf(file1,"(%d) %d",i,rate[i]);
+            scanf("%d",&rate2hours.rate[i]);
+            fprintf(file1,"(%d) %d",i,rate2hours.rate[i]);
+        }
+     printf("For Extra hours");
+     for(int i=0;i<2;i++)
+        {   
+            printf("Rate of Vehicle Type %d: \n", i);
+            scanf("%d",&rateExtraHours.rate[i]);
+            fprintf(file1,"(%d) %d",i,rateExtraHours.rate[i]);
         }
     fclose(file1);
   }
 
 int  readPreviousData(int sno)
 {   
-    FILE *file1=fopen("rate.txt","r");
+     FILE *file1=fopen("rate.txt","r");
     int i=0,j=1;
-    while(  fscanf(file1,"(%d) %d \n",&i,&rate[i])==2)
+    while(  fscanf(file1,"(%d) %d \n",&i,&rate2hours.rate[i])==2)
+    {
+        i++;
+        if(i==1) break;
+    }
+
+     while(  fscanf(file1,"(%d) %d \n",&i,&rateExtraHours.rate[i])==2)
     {
         i++;
     }
@@ -40,7 +56,6 @@ int  readPreviousData(int sno)
     fclose(file1);
     fclose(file);
     return sno;
-
 }
   
 void saveVehicleData(int sno)
