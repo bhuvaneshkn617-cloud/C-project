@@ -22,7 +22,7 @@ int main()
         printf("6. Report \n");
         printf("7. Vechiles list\n");
         printf("8. Exit\n");
-        printf("select your choisen\n ");
+        printf("select your choice\n ");
         char choice = getch();
         system("cls");
     
@@ -103,7 +103,7 @@ int main()
             case '8':
                 exit(0);
             default:
-                printf("Invalid choice! Please try again.\n");
+                printf("Invalid choice! Please try again.\n\n\n");
         }
     }
 }

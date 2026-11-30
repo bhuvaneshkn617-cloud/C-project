@@ -11,14 +11,14 @@ struct rate rateExtraHours;
   void getRateData()
   { 
     FILE *file1=fopen("rate.txt","w");
-    printf("For first 2 hours");
+    printf("For first 2 hours\n");
      for(int i=0;i<2;i++)
         {   
             printf("Rate of Vehicle Type %d: \n", i);
             scanf("%d",&rate2hours.rate[i]);
             fprintf(file1,"(%d) %d",i,rate2hours.rate[i]);
         }
-     printf("For Extra hours");
+     printf("\n\nFor Extra hours\n");
      for(int i=0;i<2;i++)
         {   
             printf("Rate of Vehicle Type %d: \n", i);
@@ -26,6 +26,7 @@ struct rate rateExtraHours;
             fprintf(file1,"(%d) %d",i,rateExtraHours.rate[i]);
         }
     fclose(file1);
+    system("cls");
   }
 
 int  readPreviousData(int sno)
@@ -59,11 +60,11 @@ int  readPreviousData(int sno)
 }
   
 void saveVehicleData(int sno)
-{     printf("Enter Vehicle ID: ");
+{     printf("\nEnter Vehicle ID: ");
       scanf("%d",&VehicleData[sno].VehicleID);
-      printf("Enter Vehicle Name: ");
+      printf("\nEnter Vehicle Name: ");
       scanf("%s",VehicleData[sno].VehicleName);
-      printf("Enter Vehicle Type: ");
+      printf("\n'0' for twowheelers \n '1'for fourwheelers \nEnter Vehicle Type: ");
       scanf("%d",&VehicleData[sno].VehicleType);
       FILE *file=fopen("VehicleData.txt","a");
       fprintf(file,"(%d) %d %s %d\n",sno,VehicleData[sno].VehicleID,VehicleData[sno].VehicleName,VehicleData[sno].VehicleType);

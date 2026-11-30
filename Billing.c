@@ -15,10 +15,10 @@ void report(int total,int o0,int o1)
 
 void displayRate()
 {
-    printf("For first 2 hours");
+    printf("For first 2 hours\n");
     printf("vechile type 1 rate:%d\n",rate2hours.rate[0]);
     printf("vechile type 2 rate:%d\n",rate2hours.rate[1]);
-    printf("For first Extrahours");
+    printf("\nFor first Extrahours\n");
     printf("vechile type 1 rate:%d\n",rateExtraHours.rate[0]);
     printf("vechile type 2 rate:%d\n",rateExtraHours.rate[1]);
 }
